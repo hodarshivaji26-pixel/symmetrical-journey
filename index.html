@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyVault — Privacy-first cloud storage with end-to-end encryption</title>
+<meta name="description" content="SkyVault is zero-knowledge cloud storage. Files are encrypted on your device before upload — we cannot read them. Personal, Business, Encryption, Pricing and Apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Cpath d='M42 38H24a9 9 0 1 1 7.6-13.7A10 10 0 0 1 50 30c2 4.2-1 8-8 8Z' fill='white'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%230ea5e9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+</svg>
+
+<header class="header" id="top">
+  <div class="wrap header-in">
+    <a href="#personal" class="brand nav-link" data-page="personal" aria-label="SkyVault home">
+      <span class="brand-mark"><svg class="ic"><use href="#i-cloud"/></svg><span class="brand-lock"><svg class="ic"><use href="#i-lock"/></svg></span></span>
+      <span class="brand-name">Sky<em>Vault</em></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="#personal" class="nav-link active" data-page="personal">Personal</a>
+      <a href="#business" class="nav-link" data-page="business">Business</a>
+      <a href="#encryption" class="nav-link" data-page="encryption">Encryption Tech</a>
+      <a href="#pricing" class="nav-link" data-page="pricing">Pricing</a>
+      <a href="#download" class="nav-link" data-page="download">Download Apps</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost" data-toast="This is a demo preview — sign-in is disabled. Explore the site freely!">Sign in</button>
+      <button class="btn btn-primary" data-goto="pricing" data-anchor="plans">Get started free</button>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== PERSONAL ===================== -->
+<section class="page active" id="page-personal" data-title="Personal">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="badge"><svg class="ic sm"><use href="#i-lock"/></svg> Zero-knowledge &middot; End-to-end encrypted</span>
+        <h1>Your cloud.<br>Your keys.<br><span class="grad-text">Only yours.</span></h1>
+        <p class="lede">SkyVault encrypts every file on <strong>your device</strong> before it ever touches our servers. We literally cannot read your photos, documents or backups — and that&rsquo;s by design, not by policy.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" data-goto="pricing" data-anchor="calculator"><svg class="ic"><use href="#i-zap"/></svg> Calculate my storage</button>
+          <button class="btn btn-outline btn-lg os-detect-btn" data-os-btn><svg class="ic"><use href="#i-download"/></svg> <span class="os-detect-label">Download for your device</span></button>
+        </div>
+        <p class="microtrust"><svg class="ic sm"><use href="#i-check"/></svg> Free 30 days &nbsp;&middot;&nbsp; No credit card &nbsp;&middot;&nbsp; Cancel anytime, keep your files</p>
+        <dl class="hero-stats">
+          <div><dt>256-bit</dt><dd>Encryption</dd></div>
+          <div><dt>0</dt><dd>Keys stored by us</dd></div>
+          <div><dt>2M+</dt><dd>Protected users</dd></div>
+          <div><dt>4.9<svg class="ic sm star"><use href="#i-star"/></svg></dt><dd>App rating</dd></div>
+        </dl>
+      </div>
+
+      <!-- Dashboard mockup -->
+      <div class="dash-wrap reveal">
+        <div class="dash" role="img" aria-label="SkyVault app dashboard preview showing encrypted files">
+          <div class="dash-top"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dash-url"><svg class="ic sm"><use href="#i-lock"/></svg> vault.skyvault.app</span><span class="dash-live">E2E on</span></div>
+          <div class="dash-body">
+            <aside class="dash-side">
+              <span class="dash-logo"><svg class="ic"><use href="#i-cloud"/></svg> SkyVault</span>
+              <button class="dash-item active" data-dash-tab="photos"><svg class="ic sm"><use href="#i-image"/></svg> Photos</button>
+              <button class="dash-item" data-dash-tab="docs"><svg class="ic sm"><use href="#i-file"/></svg> Documents</button>
+              <button class="dash-item" data-dash-tab="shared"><svg class="ic sm"><use href="#i-share"/></svg> Shared with me</button>
+              <button class="dash-item" data-dash-tab="trash"><svg class="ic sm"><use href="#i-refresh"/></svg> History</button>
+              <div class="dash-storage">
+                <div class="ring"></div>
+                <div><strong id="dashStorageLabel">1.4 TB</strong><span>of 2 TB used</span><small>Family plan</small></div>
+              </div>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-main-head"><strong id="dashTitle">Photos</strong><span class="pill-lock"><svg class="ic sm"><use href="#i-lock"/></svg> Encrypted on this device</span></div>
+              <ul class="file-list" id="dashFiles"></ul>
+              <div class="dash-foot"><svg class="ic sm"><use href="#i-eyeoff"/></svg> Our servers see only scrambled data — file names shown here never leave your device in plain text.</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc1"><svg class="ic"><use href="#i-key"/></svg><div><strong>Your key never leaves</strong><span>Generated &amp; stored on-device</span></div></div>
+        <div class="float-card fc2"><svg class="ic"><use href="#i-shield"/></svg><div><strong>Zero-knowledge</strong><span>We can&rsquo;t read it. Ever.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="wrap trust-in reveal">
+      <span>Independently audited</span>
+      <span class="trust-item"><svg class="ic sm"><use href="#i-shield"/></svg> SOC 2 Type II</span>
+      <span class="trust-item"><svg class="ic sm"><use href="#i-check"/></svg> GDPR ready</span>
+      <span class="trust-item"><svg class="ic sm"><use href="#i-globe"/></svg> ISO 27001</span>
+      <span class="trust-item"><svg class="ic sm"><use href="#i-lock"/></svg> Open-source clients</span>
+      <span class="trust-item"><svg class="ic sm"><use href="#i-star"/></svg> 190+ countries</span>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why SkyVault</span>
+        <h2>Private by architecture,<br>not by promise</h2>
+        <p>Other clouds lock your files, then keep the key. We never get a key at all — so no subpoena, breach or curious employee can open your vault.</p>
+      </div>
+      <div class="card-grid cols-3">
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-lock"/></svg></span><h3>End-to-end encryption</h3><p>Every file is sealed with XChaCha20-Poly1305 on your device before upload. Plaintext never crosses the internet.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-eyeoff"/></svg></span><h3>Zero-knowledge storage</h3><p>Our servers store only gibberish and minimal metadata. There is no &ldquo;forgot password&rdquo; back door — because there is no door.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-share"/></svg></span><h3>Private sharing</h3><p>Share a link or invite a person. Recipients decrypt with a key you approve — expiry dates and download limits included.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-refresh"/></svg></span><h3>Version history &amp; recovery</h3><p>30 days of versions on every file. Roll back ransomware, accidents or bad edits in one click.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-monitor"/></svg></span><h3>Every device, offline too</h3><p>Windows, macOS, Linux, iOS, Android and web — with an encrypted local cache when you&rsquo;re offline.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-users"/></svg></span><h3>Family vaults</h3><p>Up to 6 members, each with their own key and private space — plus shared albums only your family can open.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encryption visual explainer (teaser) -->
+  <div class="section sky-bg">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How end-to-end encryption works</span>
+        <h2>Your file is locked before<br>it leaves your hands</h2>
+        <p>Four steps, one rule: the key stays with you. Watch a file travel — our cloud only ever carries the locked version.</p>
+      </div>
+      <div class="flow reveal" aria-label="Encryption flow diagram">
+        <div class="flow-track"><span class="packet"></span></div>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="flow-node"><svg class="ic lg"><use href="#i-monitor"/></svg></span><span class="flow-num">1</span><h3>You add a file</h3><p>Drop in photos or docs on your phone or computer.</p></div>
+          <div class="flow-step"><span class="flow-node accent"><svg class="ic lg"><use href="#i-lock"/></svg><span class="flow-key"><svg class="ic sm"><use href="#i-key"/></svg></span></span><span class="flow-num">2</span><h3>Encrypted on your device</h3><p>Sealed with your key. This happens locally, before upload.</p></div>
+          <div class="flow-step"><span class="flow-node"><svg class="ic lg"><use href="#i-server"/></svg></span><span class="flow-num">3</span><h3>Cloud stores gibberish</h3><p>SkyVault&rsquo;s servers hold scrambled data they cannot read.</p></div>
+          <div class="flow-step"><span class="flow-node accent"><svg class="ic lg"><use href="#i-phone"/></svg></span><span class="flow-num">4</span><h3>Only your key opens it</h3><p>Any of your devices — or someone you invited — decrypts it.</p></div>
+        </div>
+      </div>
+      <div class="center reveal"><button class="btn btn-primary btn-lg" data-goto="encryption" data-anchor="playground"><svg class="ic"><use href="#i-play"/></svg> Try the interactive encryption demo</button></div>
+    </div>
+  </div>
+
+  <!-- Use cases tabs -->
+  <div class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Made for real life</span>
+        <h2>Photos, paperwork<br>and everything between</h2>
+        <div class="tab-list" role="tablist" aria-label="Use cases">
+          <button class="tab-btn active" data-tab="photos" role="tab">Photographers &amp; families</button>
+          <button class="tab-btn" data-tab="docs" role="tab">Documents &amp; tax records</button>
+          <button class="tab-btn" data-tab="backup" role="tab">Backups &amp; peace of mind</button>
+        </div>
+        <div class="tab-panel active" data-panel="photos">
+          <h3>Your memories stay yours</h3>
+          <p>Full-resolution photo backup with encrypted albums, face-friendly organisation on-device, and sharing that doesn&rsquo;t hand your family photos to an ad network.</p>
+          <ul class="tick-list"><li>Lossless originals, smart duplicates removed</li><li>Albums shared by invite — never public by default</li><li>30-day recovery if a phone is lost or stolen</li></ul>
+        </div>
+        <div class="tab-panel" data-panel="docs">
+          <h3>Paperwork without the panic</h3>
+          <p>Passports, contracts, tax returns and medical records — encrypted on upload, searchable on your device, and exportable anytime. If our servers were breached tomorrow, your documents would still be gibberish.</p>
+          <ul class="tick-list"><li>On-device search across encrypted files</li><li>Password-protected, expiring share links</li><li>Version history for every edit</li></ul>
+        </div>
+        <div class="tab-panel" data-panel="backup">
+          <h3>Set it and forget it</h3>
+          <p>Continuous backup for folders you choose, ransomware rollback, and an encrypted offline cache. Restore a single file or a whole laptop — only you hold the key that makes it readable.</p>
+          <ul class="tick-list"><li>Incremental, bandwidth-friendly sync</li><li>One-click rollback to any point in 30 days</li><li>Works offline, syncs when you reconnect</li></ul>
+        </div>
+      </div>
+      <div class="usecase-visual reveal" id="usecaseVisual">
+        <div class="uc-stat"><span class="uc-num" data-uc-num>250</span><span class="uc-label" data-uc-label>photos per GB, at full quality</span></div>
+        <div class="uc-bars" aria-hidden="true"><span style="--h:72%"></span><span style="--h:45%"></span><span style="--h:88%"></span><span style="--h:60%"></span><span style="--h:95%"></span><span style="--h:52%"></span><span style="--h:80%"></span></div>
+        <p class="uc-note" data-uc-note>One phone&rsquo;s worth of memories fits comfortably in even our smallest plan — and every pixel is encrypted before upload.</p>
+        <button class="btn btn-outline" data-goto="pricing" data-anchor="calculator">How much storage do I need? <svg class="ic sm"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section sky-bg">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="eyebrow">Loved worldwide</span><h2>People who read the fine print<br>choose SkyVault</h2></div>
+      <div class="card-grid cols-3">
+        <figure class="quote-card reveal"><div class="stars" aria-label="5 stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>&ldquo;I shoot weddings for a living. Clients&rsquo; photos are encrypted on my laptop before they even leave the venue. That sentence alone won me the contract.&rdquo;</blockquote><figcaption><span class="avatar">PS</span><span><strong>Priya Shah</strong><small>Wedding photographer, Mumbai</small></span></figcaption></figure>
+        <figure class="quote-card reveal"><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>&ldquo;We moved the whole family — passports, tax files, twenty years of photos — in one evening. Everyone has their own key. Nobody has ours.&rdquo;</blockquote><figcaption><span class="avatar">DO</span><span><strong>Daniel Okafor</strong><small>Family plan, London</small></span></figcaption></figure>
+        <figure class="quote-card reveal"><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>&ldquo;As a security engineer, &lsquo;trust us&rsquo; isn&rsquo;t a feature. SkyVault&rsquo;s open-source clients and zero-knowledge design are. I audited it myself.&rdquo;</blockquote><figcaption><span class="avatar">MK</span><span><strong>Marta Kowalska</strong><small>Security engineer, Kraków</small></span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="wrap narrow">
+      <div class="section-head reveal"><span class="eyebrow">Questions</span><h2>Before you ask</h2></div>
+      <div class="faq-list reveal">
+        <div class="faq-item"><button class="faq-q">What happens if I forget my password?<svg class="ic"><use href="#i-chev"/></svg></button><div class="faq-a"><p>Your password derives your encryption key on your device, so we can&rsquo;t reset it for you — that&rsquo;s the point of zero-knowledge. That&rsquo;s why we offer an optional <strong>recovery key</strong> you print or store safely at signup. With it, you&rsquo;re back in. Without it, not even we can get you back in.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Can SkyVault staff see my files?<svg class="ic"><use href="#i-chev"/></svg></button><div class="faq-a"><p>No. Files are encrypted on your device before upload, and the key never leaves your device. Our servers only store scrambled data plus minimal metadata (like file size and upload time) needed to run the service.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Can I share a file with someone who doesn&rsquo;t use SkyVault?<svg class="ic"><use href="#i-chev"/></svg></button><div class="faq-a"><p>Yes. Create a share link with an optional password and expiry. The file stays encrypted in transit and at rest; the recipient decrypts it in their browser with the key you provide.</p></div></div>
+        <div class="faq-item"><button class="faq-q">What counts toward my storage?<svg class="ic"><use href="#i-chev"/></svg></button><div class="faq-a"><p>Only the original files. Versions in your 30-day history, trash and shared-with-you files don&rsquo;t count against your quota. Try the <button class="linklike" data-goto="pricing" data-anchor="calculator">storage calculator</button> to estimate your needs.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Can I leave and take my files with me?<svg class="ic"><use href="#i-chev"/></svg></button><div class="faq-a"><p>Anytime. Export everything in standard formats, decrypted on your device. No lock-in, no hostage-taking — your files are yours.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="wrap"><div class="cta-band reveal">
+    <h2>Ready to keep your files yours?</h2>
+    <p>Start free for 30 days. Your first encrypted upload takes about a minute.</p>
+    <div class="hero-cta center-cta">
+      <button class="btn btn-white btn-lg os-detect-btn" data-os-btn><svg class="ic"><use href="#i-download"/></svg> <span class="os-detect-label">Download SkyVault</span></button>
+      <button class="btn btn-outline-white btn-lg" data-goto="pricing">See plans &amp; pricing</button>
+    </div>
+    <p class="cta-note os-detect-note">Detecting your device&hellip;</p>
+  </div></div>
+  <div class="spacer"></div>
+</section>
+
+<!-- ===================== BUSINESS ===================== -->
+<section class="page" id="page-business" data-title="Business">
+  <div class="hero hero-biz">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="badge"><svg class="ic sm"><use href="#i-users"/></svg> For teams &amp; companies</span>
+        <h1>Cloud storage your whole company can trust — <span class="grad-text">without trusting the cloud.</span></h1>
+        <p class="lede">Client files, legal documents, product plans: encrypted on employee devices, governed from your admin console. SkyVault never holds a key that could open your company&rsquo;s data.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" data-goto="pricing" data-anchor="calculator">Calculate team pricing</button>
+          <button class="btn btn-outline btn-lg" data-toast="Demo preview: our sales team would reach out here. In the meantime, explore Business pricing on the Pricing page.">Talk to sales</button>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>SOC 2</dt><dd>Type II audited</dd></div>
+          <div><dt>99.99%</dt><dd>Uptime SLA</dd></div>
+          <div><dt>GDPR</dt><dd>EU data residency</dd></div>
+          <div><dt>24/7</dt><dd>Priority support</dd></div>
+        </dl>
+      </div>
+      <div class="dash-wrap reveal">
+        <div class="dash" role="img" aria-label="SkyVault business admin console preview">
+          <div class="dash-top"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dash-url"><svg class="ic sm"><use href="#i-lock"/></svg> admin.skyvault.app</span><span class="dash-live">Admin</span></div>
+          <div class="dash-body">
+            <aside class="dash-side">
+              <span class="dash-logo"><svg class="ic"><use href="#i-cloud"/></svg> Workspace</span>
+              <span class="dash-item active"><svg class="ic sm"><use href="#i-users"/></svg> Team vaults</span>
+              <span class="dash-item"><svg class="ic sm"><use href="#i-key"/></svg> Access &amp; SSO</span>
+              <span class="dash-item"><svg class="ic sm"><use href="#i-file"/></svg> Audit log</span>
+              <span class="dash-item"><svg class="ic sm"><use href="#i-shield"/></svg> Policies</span>
+              <div class="dash-storage"><div class="ring biz"></div><div><strong>18.2 TB</strong><span>of 25 TB pooled</span><small>Acme workspace</small></div></div>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-main-head"><strong>Activity this week</strong><span class="pill-lock"><svg class="ic sm"><use href="#i-lock"/></svg> Contents stay encrypted</span></div>
+              <div class="biz-chart" aria-hidden="true"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:52%"></span><span style="--h:78%"></span><span style="--h:66%"></span><span style="--h:92%"></span><span style="--h:84%"></span></div>
+              <ul class="file-list compact">
+                <li><span class="file-ic"><svg class="ic sm"><use href="#i-share"/></svg></span><span class="file-meta"><strong>sarah@acme.co shared Q3-forecast.xlsx</strong><small>Legal vault &middot; link expires in 7 days</small></span><span class="tag">Encrypted</span></li>
+                <li><span class="file-ic"><svg class="ic sm"><use href="#i-users"/></svg></span><span class="file-meta"><strong>New member joined Design vault</strong><small>SSO verified &middot; key approved by admin</small></span><span class="tag">SSO</span></li>
+                <li><span class="file-ic"><svg class="ic sm"><use href="#i-download"/></svg></span><span class="file-meta"><strong>Backup export completed</strong><small>Weekly snapshot &middot; EU region</small></span><span class="tag ok">Done</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc1"><svg class="ic"><use href="#i-shield"/></svg><div><strong>Audit-ready</strong><span>Every action logged, contents never exposed</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-bar"><div class="wrap trust-in reveal"><span>Trusted by security-conscious teams</span><span class="trust-item logo-text">NORTHWIND</span><span class="trust-item logo-text">HELIX LABS</span><span class="trust-item logo-text">ATLAS LEGAL</span><span class="trust-item logo-text">MEDIPOINT</span><span class="trust-item logo-text">COBALT &amp; CO</span></div></div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="eyebrow">Business controls</span><h2>Governance your auditors<br>will actually enjoy</h2><p>Your admins control who can access what. They still can&rsquo;t read a single file — and neither can we. That separation is the whole point.</p></div>
+      <div class="card-grid cols-3">
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-users"/></svg></span><h3>Team vaults &amp; departments</h3><p>Separate encrypted vaults per team with their own keys. Finance stays finance; marketing can&rsquo;t wander in.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-key"/></svg></span><h3>SSO, SAML &amp; SCIM</h3><p>Okta, Azure AD, Google Workspace and any SAML provider. Provision and deprovision seats automatically.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-file"/></svg></span><h3>Full audit trail</h3><p>Who shared what, when, and with whom — metadata your compliance team needs, without exposing contents.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-share"/></svg></span><h3>Granular sharing controls</h3><p>External sharing policies, domain allowlists, expiring links and download limits — enforced by policy.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-globe"/></svg></span><h3>Data residency</h3><p>Pin storage to the EU, US or APAC. Regional keys, regional clouds, one global admin console.</p></article>
+        <article class="feature-card reveal"><span class="fc-icon"><svg class="ic"><use href="#i-zap"/></svg></span><h3>SLA &amp; priority support</h3><p>99.99% uptime SLA, 24/7 support with sub-hour response for critical issues, and a named success manager.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="section sky-bg">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Compliance, honestly</span>
+        <h2>We help you comply.<br>We don&rsquo;t pretend to be the vault.</h2>
+        <p>Because SkyVault is zero-knowledge, a breach of our servers yields scrambled data — a very different incident report. Combined with our SOC 2 Type II audit, GDPR data-processing agreement and HIPAA-ready BAAs on Advanced plans, your DPO gets a short, boring questionnaire. The best kind.</p>
+        <ul class="tick-list">
+          <li>SOC 2 Type II report available under NDA</li>
+          <li>GDPR DPA + EU/US/APAC residency options</li>
+          <li>HIPAA BAA on Business Advanced</li>
+          <li>Annual third-party penetration tests, summary shared with customers</li>
+        </ul>
+        <button class="btn btn-primary" data-goto="encryption">How the encryption supports compliance <svg class="ic sm"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="compare-card reveal">
+        <table class="mini-table">
+          <thead><tr><th></th><th>Personal</th><th>Business</th></tr></thead>
+          <tbody>
+            <tr><td>End-to-end encryption</td><td><svg class="ic sm ok-ic"><use href="#i-check"/></svg></td><td><svg class="ic sm ok-ic"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Team vaults &amp; departments</td><td>—</td><td><svg class="ic sm ok-ic"><use href="#i-check"/></svg></td></tr>
+            <tr><td>SSO / SAML &amp; SCIM</td><td>—</td><td><svg class="ic sm ok-ic"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Audit log &amp; sharing policies</td><td>Basic</td><td><svg class="ic sm ok-ic"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Data residency choice</td><td>Auto</td><td>EU / US / APAC</td></tr>
+            <tr><td>Support</td><td>Email</td><td>24/7 priority + SLA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap narrow center-head">
+      <figure class="big-quote reveal">
+        <blockquote>&ldquo;Our auditors asked how SkyVault protects client data. I showed them the architecture diagram: our clients&rsquo; files are encrypted before they reach SkyVault, and SkyVault holds no keys. The meeting got very short.&rdquo;</blockquote>
+        <figcaption><span class="avatar">RT</span><span><strong>Rachel Torres</strong><small>CIO, Atlas Legal — 240 seats</small></span></figcaption>
+      </figure>
+      <div class="hero-cta center-cta reveal">
+        <button class="btn btn-primary btn-lg" data-goto="pricing" data-anchor="calculator">Price my team</button>
+        <button class="btn btn-outline btn-lg os-detect-btn" data-os-btn><svg class="ic"><use href="#i-download"/></svg> <span class="os-detect-label">Get the app</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ENCRYPTION ===================== -->
+<section class="page" id="page-encryption" data-title="Encryption Tech">
+  <div class="hero hero-small">
+    <div class="wrap center-head reveal">
+      <span class="badge"><svg class="ic sm"><use href="#i-lock"/></svg> Encryption technology</span>
+      <h1>We built SkyVault so we<br><span class="grad-text">can&rsquo;t peek.</span></h1>
+      <p class="lede center-lede">Most clouds encrypt your files and keep the key in a drawer labelled &ldquo;trust us&rdquo;. SkyVault has no drawer. Here is exactly how it works — and a working demo you can try in your browser.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="flow flow-big reveal" aria-label="Detailed encryption flow">
+      <div class="flow-track"><span class="packet"></span><span class="packet p2"></span></div>
+      <div class="flow-steps four">
+        <div class="flow-step"><span class="flow-node"><svg class="ic lg"><use href="#i-monitor"/></svg></span><h3>1 &middot; Your device</h3><p>Plaintext file + your password-derived key. This is the <em>only</em> place both exist together.</p><span class="flow-tag">Sees everything</span></div>
+        <div class="flow-step"><span class="flow-node accent"><svg class="ic lg"><use href="#i-lock"/></svg></span><h3>2 &middot; Seal it locally</h3><p>XChaCha20-Poly1305 encrypts the file; Argon2id stretches your password into a strong key.</p><span class="flow-tag">Key never transmitted</span></div>
+        <div class="flow-step"><span class="flow-node"><svg class="ic lg"><use href="#i-server"/></svg></span><h3>3 &middot; SkyVault cloud</h3><p>Stores ciphertext over TLS 1.3. No key, no plaintext, no filename in private mode.</p><span class="flow-tag">Sees gibberish only</span></div>
+        <div class="flow-step"><span class="flow-node accent"><svg class="ic lg"><use href="#i-phone"/></svg></span><h3>4 &middot; Opening device</h3><p>Your second device derives the same key from your password and decrypts locally.</p><span class="flow-tag">Opens with your key</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive demo -->
+  <div class="section" id="playground">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Interactive explainer</span>
+        <h2>Encrypt a secret. Then try to read<br>what our server sees.</h2>
+        <p>Type anything below. It is encrypted <strong>in your browser tab</strong> — the &ldquo;server view&rdquo; panel shows exactly what SkyVault would store: gibberish.</p>
+      </div>
+
+      <div class="demo-card reveal">
+        <ol class="demo-steps" id="demoSteps">
+          <li data-step="1"><span>1</span> Compose on your device</li>
+          <li data-step="2"><span>2</span> Encrypt with your key</li>
+          <li data-step="3"><span>3</span> Server stores gibberish</li>
+          <li data-step="4"><span>4</span> Decrypt only with your key</li>
+        </ol>
+        <div class="demo-grid">
+          <div class="demo-col">
+            <label class="demo-label" for="demoInput">Your secret message <small>(try editing it)</small></label>
+            <textarea id="demoInput" rows="3" maxlength="280">Meet at the old lighthouse at dawn. Bring the blue folder.</textarea>
+            <div class="key-box">
+              <span class="key-label"><svg class="ic sm"><use href="#i-key"/></svg> Your device key fingerprint</span>
+              <code id="demoKey">—</code>
+              <small>Derived from your password on-device. Never sent to SkyVault.</small>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-primary" id="demoEncrypt"><svg class="ic"><use href="#i-lock"/></svg> Encrypt &amp; upload</button>
+              <button class="btn btn-outline" id="demoDecrypt" disabled><svg class="ic"><use href="#i-key"/></svg> Decrypt with my key</button>
+            </div>
+            <p class="demo-result" id="demoResult" role="status"></p>
+          </div>
+          <div class="demo-col">
+            <div class="server-box">
+              <div class="server-head"><span><svg class="ic sm"><use href="#i-server"/></svg> What SkyVault&rsquo;s server sees</span><span class="server-status" id="serverStatus">Waiting for upload…</span></div>
+              <pre id="demoCipher" class="cipher-out">Press “Encrypt &amp; upload” to see the ciphertext that would be stored in the cloud.</pre>
+              <ul class="server-meta" id="serverMeta">
+                <li><span>Filename</span><code>hidden in private mode</code></li>
+                <li><span>Contents</span><code>unreadable — ciphertext only</code></li>
+                <li><span>Key</span><code>not present on server</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="demo-disclaimer"><svg class="ic sm"><use href="#i-shield"/></svg> Honest note: this in-browser demo uses a simplified cipher so you can watch the flow. Production SkyVault uses XChaCha20-Poly1305 with Argon2id key derivation (spec below) — the architecture, and who holds the key, is identical.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spec + threat model -->
+  <div class="section sky-bg">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Under the hood</span>
+        <h2>The boring parts,<br>done properly</h2>
+        <table class="spec-table">
+          <tbody>
+            <tr><th>File encryption</th><td>XChaCha20-Poly1305 <small>(256-bit, authenticated)</small></td></tr>
+            <tr><th>Password → key</th><td>Argon2id <small>(memory-hard, on-device)</small></td></tr>
+            <tr><th>Key wrapping</th><td>AES-256-GCM envelope encryption</td></tr>
+            <tr><th>Sharing keys</th><td>X25519 sealed keys per recipient</td></tr>
+            <tr><th>Transport</th><td>TLS 1.3, certificate-pinned apps</td></tr>
+            <tr><th>Metadata</th><td>Minimised; filenames encrypted in private mode</td></tr>
+          </tbody>
+        </table>
+        <div class="audit-pills">
+          <span class="pill"><svg class="ic sm"><use href="#i-check"/></svg> Open-source clients</span>
+          <span class="pill"><svg class="ic sm"><use href="#i-shield"/></svg> Independent pen test, 2026</span>
+          <span class="pill"><svg class="ic sm"><use href="#i-star"/></svg> Public bug bounty</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Threat model</span>
+        <h2>What we can see.<br>What we never can.</h2>
+        <div class="threat-grid">
+          <div class="threat-card see">
+            <h3><svg class="ic sm"><use href="#i-server"/></svg> We can see</h3>
+            <ul><li>Your account email (hashed for auth)</li><li>File sizes &amp; upload timestamps</li><li>IP address at connection time</li><li>That <em>some</em> encrypted blob exists</li></ul>
+          </div>
+          <div class="threat-card never">
+            <h3><svg class="ic sm"><use href="#i-eyeoff"/></svg> We can never see</h3>
+            <ul><li>File contents or photo pixels</li><li>Filenames (private mode)</li><li>Your password or encryption key</li><li>Who you shared a key with, inside the file</li></ul>
+          </div>
+        </div>
+        <div class="warn-card">
+          <svg class="ic"><use href="#i-key"/></svg>
+          <p><strong>The one trade-off, honestly:</strong> if you lose your password <em>and</em> your recovery key, your data is unrecoverable — by us too. That&rsquo;s the price of a vault nobody else can open. We&rsquo;ll remind you to store your recovery key safely. Twice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="cta-band reveal">
+    <h2>Don&rsquo;t take our word for it.<br>Take the client&rsquo;s.</h2>
+    <p>Our apps are open source — read the code, verify the builds, or just enjoy knowing the key never leaves your pocket.</p>
+    <div class="hero-cta center-cta">
+      <button class="btn btn-white btn-lg os-detect-btn" data-os-btn><svg class="ic"><use href="#i-download"/></svg> <span class="os-detect-label">Download the app</span></button>
+      <button class="btn btn-outline-white btn-lg" data-goto="pricing">See plans</button>
+    </div>
+  </div></div>
+  <div class="spacer"></div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="page" id="page-pricing" data-title="Pricing">
+  <div class="hero hero-small">
+    <div class="wrap center-head reveal">
+      <span class="badge"><svg class="ic sm"><use href="#i-check"/></svg> 30-day free trial on every plan</span>
+      <h1>Simple pricing.<br><span class="grad-text">Serious privacy.</span></h1>
+      <p class="lede center-lede">No per-file fees, no &ldquo;encryption add-on&rdquo;, no selling your data to pay the bills. Pick a storage size — every plan is end-to-end encrypted.</p>
+    </div>
+  </div>
+
+  <div class="wrap" id="plans">
+    <div class="billing-row reveal">
+      <span class="billing-label" id="labelMonthly">Monthly</span>
+      <button class="switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Toggle yearly billing"><span class="switch-knob"></span></button>
+      <span class="billing-label" id="labelYearly">Yearly <span class="save-pill">save 20%</span></span>
+    </div>
+
+    <div class="card-grid cols-4 pricing-grid">
+      <article class="plan-card reveal">
+        <h3>Essential</h3><p class="plan-for">For one person getting started</p>
+        <p class="plan-storage">200 GB</p>
+        <p class="plan-price"><span class="price-amt" data-monthly="2.99" data-yearly="2.39">$2.99</span><span class="price-per">/month</span></p>
+        <p class="plan-bill" data-monthly-note="billed monthly" data-yearly-note="billed yearly ($28.68)">billed monthly</p>
+        <ul class="tick-list"><li>200 GB encrypted storage</li><li>All your devices</li><li>30-day version history</li><li>Private share links</li><li>Web + desktop + mobile apps</li></ul>
+        <button class="btn btn-outline btn-block plan-cta">Start free trial</button>
+      </article>
+      <article class="plan-card featured reveal">
+        <span class="plan-badge">Most popular</span>
+        <h3>Plus</h3><p class="plan-for">For photographers &amp; heavy backups</p>
+        <p class="plan-storage">1 TB</p>
+        <p class="plan-price"><span class="price-amt" data-monthly="5.99" data-yearly="4.79">$5.99</span><span class="price-per">/month</span></p>
+        <p class="plan-bill" data-monthly-note="billed monthly" data-yearly-note="billed yearly ($57.48)">billed monthly</p>
+        <ul class="tick-list"><li><strong>1 TB</strong> encrypted storage</li><li>Everything in Essential</li><li>Priority sync &amp; uploads</li><li>30-day recovery vault</li><li>Password-protected links</li></ul>
+        <button class="btn btn-primary btn-block plan-cta">Start free trial</button>
+      </article>
+      <article class="plan-card reveal">
+        <h3>Family</h3><p class="plan-for">Up to 6 people, one pooled vault</p>
+        <p class="plan-storage">2 TB</p>
+        <p class="plan-price"><span class="price-amt" data-monthly="9.99" data-yearly="7.99">$9.99</span><span class="price-per">/month</span></p>
+        <p class="plan-bill" data-monthly-note="billed monthly" data-yearly-note="billed yearly ($95.88)">billed monthly</p>
+        <ul class="tick-list"><li><strong>2 TB</strong> shared pool, 6 members</li><li>Separate keys per member</li><li>Shared encrypted albums</li><li>Everything in Plus</li><li>Family recovery helper</li></ul>
+        <button class="btn btn-outline btn-block plan-cta">Start free trial</button>
+      </article>
+      <article class="plan-card reveal">
+        <h3>Max</h3><p class="plan-for">For archives &amp; pro libraries</p>
+        <p class="plan-storage">4 TB</p>
+        <p class="plan-price"><span class="price-amt" data-monthly="16.99" data-yearly="13.59">$16.99</span><span class="price-per">/month</span></p>
+        <p class="plan-bill" data-monthly-note="billed monthly" data-yearly-note="billed yearly ($163.08)">billed monthly</p>
+        <ul class="tick-list"><li><strong>4 TB</strong> encrypted storage</li><li>Everything in Family</li><li>Unlimited devices &amp; versions*</li><li>Priority human support</li><li>Early access to new apps</li></ul>
+        <button class="btn btn-outline btn-block plan-cta">Start free trial</button>
+      </article>
+    </div>
+    <p class="pricing-fine reveal">*Version history up to 1 year on Max. Business plans from <strong>$8 / seat / month</strong> with SSO, audit logs and residency — <button class="linklike" data-goto="business">see Business</button> or use the calculator below.</p>
+  </div>
+
+  <!-- Calculator -->
+  <div class="section sky-bg" id="calculator">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Storage calculator</span>
+        <h2>How much vault do<br>you actually need?</h2>
+        <p>Drag the slider. We&rsquo;ll estimate your photos, video and documents — then match you to a plan and price. No maths required.</p>
+      </div>
+
+      <div class="calc-card reveal">
+        <div class="calc-controls">
+          <div class="seg-row">
+            <div class="segmented" role="tablist" aria-label="Audience">
+              <button class="seg-btn active" data-audience="personal" role="tab">Personal</button>
+              <button class="seg-btn" data-audience="business" role="tab">Business</button>
+            </div>
+            <div class="segmented small" role="tablist" aria-label="Billing period">
+              <button class="seg-btn active" data-calc-billing="monthly" role="tab">Monthly</button>
+              <button class="seg-btn" data-calc-billing="yearly" role="tab">Yearly <span class="save-pill">−20%</span></button>
+            </div>
+          </div>
+
+          <label class="calc-label" for="calcRange">Total storage <output id="calcStorageOut" class="calc-output">1 TB</output></label>
+          <input type="range" id="calcRange" min="100" max="8192" step="50" value="1024" aria-label="Storage in gigabytes">
+          <div class="range-ticks"><span>100 GB</span><span>1 TB</span><span>2 TB</span><span>4 TB</span><span>8 TB</span></div>
+          <div class="chip-row" id="presetChips">
+            <button class="chip" data-gb="200">200 GB</button>
+            <button class="chip active" data-gb="1024">1 TB</button>
+            <button class="chip" data-gb="2048">2 TB</button>
+            <button class="chip" data-gb="4096">4 TB</button>
+            <button class="chip" data-gb="8192">8 TB</button>
+          </div>
+
+          <label class="calc-label" for="calcUsers"><span id="calcUsersLabel">People sharing this storage</span> <output id="calcUsersOut" class="calc-output">1</output></label>
+          <input type="range" id="calcUsers" min="1" max="6" step="1" value="1" aria-label="Number of people">
+          <p class="calc-hint" id="calcUsersHint">Family covers up to 6 people with separate keys each.</p>
+        </div>
+
+        <div class="calc-summary">
+          <span class="calc-plan-badge" id="calcPlanBadge">Recommended: Plus</span>
+          <p class="calc-price"><span id="calcPrice">$5.99</span><span class="calc-per" id="calcPer">/month</span></p>
+          <p class="calc-billed" id="calcBilled">Billed monthly &middot; cancel anytime</p>
+          <p class="calc-perseat" id="calcPerSeat"></p>
+
+          <div class="calc-bar-wrap">
+            <div class="calc-bar" aria-hidden="true">
+              <span class="seg-photos" id="segPhotos"></span><span class="seg-video" id="segVideo"></span><span class="seg-docs" id="segDocs"></span>
+            </div>
+            <ul class="calc-legend">
+              <li><span class="swatch ph"></span>Photos <strong id="estPhotos">—</strong></li>
+              <li><span class="swatch vi"></span>Video <strong id="estVideo">—</strong></li>
+              <li><span class="swatch do"></span>Documents <strong id="estDocs">—</strong></li>
+            </ul>
+            <p class="calc-assume">Assumes a typical mix (50% photos / 30% video / 20% docs). Just a guide — your mileage will be lovelier.</p>
+          </div>
+
+          <ul class="tick-list calc-features" id="calcFeatures"></ul>
+          <button class="btn btn-primary btn-block btn-lg" id="calcCta">Start 30-day free trial</button>
+          <p class="calc-note">No credit card required &middot; Export everything anytime</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison table -->
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="eyebrow">Compare plans</span><h2>Every plan is encrypted.<br>Here&rsquo;s what else differs.</h2></div>
+      <div class="table-wrap reveal">
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>Essential<br><small>200 GB</small></th><th>Plus<br><small>1 TB</small></th><th>Family<br><small>2 TB &middot; 6 people</small></th><th>Max<br><small>4 TB</small></th><th>Business<br><small>from $8/seat</small></th></tr></thead>
+          <tbody>
+            <tr><td>End-to-end encryption</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Zero-knowledge architecture</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>People covered</td><td>1</td><td>1</td><td>6</td><td>6</td><td>Unlimited</td></tr>
+            <tr><td>Version history</td><td>30 days</td><td>30 days</td><td>30 days</td><td>1 year</td><td>1 year</td></tr>
+            <tr><td>Password-protected links</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Shared albums / team vaults</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>SSO, audit log &amp; residency</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+            <tr><td>Support</td><td>Email</td><td>Email</td><td>Email</td><td>Priority</td><td>24/7 + SLA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guarantee-grid">
+        <div class="guarantee reveal"><svg class="ic lg"><use href="#i-clock"/></svg><h3>30-day free trial</h3><p>Every plan, full features, no credit card. Your vault, your keys, your call.</p></div>
+        <div class="guarantee reveal"><svg class="ic lg"><use href="#i-shield"/></svg><h3>30-day money-back</h3><p>Changed your mind after paying? Full refund within 30 days, no exit interview.</p></div>
+        <div class="guarantee reveal"><svg class="ic lg"><use href="#i-download"/></svg><h3>Leave anytime</h3><p>Export everything decrypted, in standard formats. We&rsquo;ll wave, not wall you in.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOWNLOAD ===================== -->
+<section class="page" id="page-download" data-title="Download Apps">
+  <div class="hero hero-small">
+    <div class="wrap center-head reveal">
+      <span class="badge"><svg class="ic sm"><use href="#i-download"/></svg> Apps for every device</span>
+      <h1>Take your vault<br><span class="grad-text">everywhere.</span></h1>
+      <p class="lede center-lede">The same end-to-end encryption on every platform. We detected your device below — one tap and you&rsquo;re installing.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="detect-card reveal">
+      <div class="detect-main">
+        <span class="detect-icon" id="osDetectIcon"><svg class="ic lg"><use href="#i-monitor"/></svg></span>
+        <div>
+          <p class="detect-kicker">Detected on this device</p>
+          <h2 id="osDetectName">Your device</h2>
+          <p class="detect-sub" id="osDetectSub">Checking&hellip;</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" id="osDetectBtn" data-os-btn><svg class="ic"><use href="#i-download"/></svg> <span class="os-detect-label">Download SkyVault</span></button>
+          </div>
+          <p class="microtrust" id="osDetectNote">Free 30-day trial &middot; Signed installer &middot; Auto-updates on</p>
+        </div>
+      </div>
+      <div class="qr-box">
+        <canvas id="qrCanvas" width="132" height="132" aria-label="QR code to get the mobile app" role="img"></canvas>
+        <p>Scan to get<br><strong>iOS &amp; Android</strong></p>
+      </div>
+    </div>
+
+    <div class="card-grid cols-3 platform-grid">
+      <article class="platform-card reveal">
+        <span class="platform-icon win"><svg viewBox="0 0 24 24" class="ic lg"><path d="M3 5.5 10.5 4.4v7.1H3zM12.8 4.1 21 3v8.5h-8.2zM3 13h7.5v7.1L3 19zM12.8 13H21v8l-8.2-1.1z" fill="currentColor" stroke="none"/></svg></span>
+        <h3>Windows</h3><p>Windows 10 &amp; 11 &middot; v4.2.1 &middot; 84 MB</p><p class="platform-req">Smart sync, encrypted offline cache, Explorer integration.</p>
+        <button class="btn btn-outline btn-block" data-download="Windows" data-detail="Windows 10/11 · v4.2.1 · 84 MB"><svg class="ic sm"><use href="#i-download"/></svg> Download for Windows</button>
+      </article>
+      <article class="platform-card reveal">
+        <span class="platform-icon mac"><svg viewBox="0 0 384 512" class="ic lg apple"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43.9-17.5 75.8-17.5 31.8 0 48.3 17.5 76.4 17.5 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" fill="currentColor"/></svg></span>
+        <h3>macOS</h3><p>macOS 12+ &middot; v4.2.1 &middot; 96 MB</p><p class="platform-req">Universal binary for Apple silicon &amp; Intel. Finder extension included.</p>
+        <button class="btn btn-outline btn-block" data-download="macOS" data-detail="macOS 12+ · v4.2.1 · 96 MB"><svg class="ic sm"><use href="#i-download"/></svg> Download for macOS</button>
+      </article>
+      <article class="platform-card reveal">
+        <span class="platform-icon lin"><svg class="ic lg"><use href="#i-term"/></svg></span>
+        <h3>Linux</h3><p>Ubuntu / Debian / Fedora &middot; v4.2.1</p><p class="platform-req">.deb, .rpm and AppImage builds, plus a headless sync daemon.</p>
+        <button class="btn btn-outline btn-block" data-download="Linux" data-detail="Linux (.deb / .rpm / AppImage) · v4.2.1 · 78 MB"><svg class="ic sm"><use href="#i-download"/></svg> Download for Linux</button>
+      </article>
+      <article class="platform-card reveal">
+        <span class="platform-icon ios"><svg class="ic lg"><use href="#i-phone"/></svg></span>
+        <h3>iOS &amp; iPadOS</h3><p>iOS 16+ &middot; v4.2.1 &middot; 142 MB</p><p class="platform-req">Auto photo backup, Face ID unlock, Files app integration.</p>
+        <button class="btn btn-outline btn-block" data-download="iOS" data-detail="iOS 16+ · v4.2.1 · via App Store"><svg class="ic sm"><use href="#i-download"/></svg> Get it on the App Store</button>
+      </article>
+      <article class="platform-card reveal">
+        <span class="platform-icon and"><svg viewBox="0 0 24 24" class="ic lg"><path d="M17.6 9.5H6.4a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h.9v3a1.3 1.3 0 0 0 2.6 0v-3h4.2v3a1.3 1.3 0 0 0 2.6 0v-3h.9a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2zM7.3 8L8.9 5.2l1.3.7L8.8 8.3c-.6.4-1.5.2-1.5-.3zm9.4 0c0 .5-.9.7-1.5.3L13.8 5.9l1.3-.7L16.7 8zM9.4 13.2a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm5.2 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z" fill="currentColor" stroke="none"/></svg></span>
+        <h3>Android</h3><p>Android 10+ &middot; v4.2.1 &middot; 61 MB</p><p class="platform-req">Camera auto-upload, SD-card vaults, biometric unlock.</p>
+        <button class="btn btn-outline btn-block" data-download="Android" data-detail="Android 10+ · v4.2.1 · via Google Play / APK"><svg class="ic sm"><use href="#i-download"/></svg> Get it on Google Play</button>
+      </article>
+      <article class="platform-card reveal">
+        <span class="platform-icon web"><svg class="ic lg"><use href="#i-globe"/></svg></span>
+        <h3>Web vault</h3><p>Any modern browser &middot; no install</p><p class="platform-req">Full encryption in-browser. Nothing to install, nothing to trust — audit the JS yourself.</p>
+        <button class="btn btn-outline btn-block" data-toast="Demo preview: the web vault would open here in the real product."><svg class="ic sm"><use href="#i-arrow"/></svg> Open web vault</button>
+      </article>
+    </div>
+
+    <div class="split section-tight">
+      <div class="reveal">
+        <span class="eyebrow">System requirements</span>
+        <h2>Light on your machine,<br>heavy on privacy</h2>
+        <table class="spec-table">
+          <tbody>
+            <tr><th>Windows</th><td>Windows 10/11 (64-bit) &middot; 200 MB disk &middot; 2 GB RAM</td></tr>
+            <tr><th>macOS</th><td>macOS 12 Monterey or later &middot; Apple silicon or Intel</td></tr>
+            <tr><th>Linux</th><td>Ubuntu 20.04+, Debian 11+, Fedora 36+ &middot; glibc 2.31+</td></tr>
+            <tr><th>iOS</th><td>iOS / iPadOS 16 or later &middot; 500 MB free for cache</td></tr>
+            <tr><th>Android</th><td>Android 10+ &middot; ARM64 recommended</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">What&rsquo;s new &middot; v4.2.1</span>
+        <h2>This release</h2>
+        <ul class="changelog">
+          <li><span class="cl-tag">New</span><p><strong>Encrypted shared albums</strong> — invite links that expire, with per-person keys.</p></li>
+          <li><span class="cl-tag">New</span><p><strong>On-device photo search</strong> — find &ldquo;beach, 2019&rdquo; without us indexing a thing.</p></li>
+          <li><span class="cl-tag fix">Fixed</span><p>Faster resume for interrupted large uploads on slow connections.</p></li>
+          <li><span class="cl-tag fix">Fixed</span><p>Linux daemon now respects system proxy settings.</p></li>
+        </ul>
+        <div class="checksum-box">
+          <span>Installer SHA-256 (macOS)</span>
+          <code id="checksumText">9f2c&hellip;a41d &middot; e07b&hellip;55c0 &middot; 3d88&hellip;09af</code>
+          <button class="btn btn-ghost btn-sm" id="copyChecksum">Copy full checksum</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band reveal">
+      <h2>Not sure which app you need?</h2>
+      <p>Grab the one for this device — we detected it above — or start in the web vault and add devices later. Your key works everywhere.</p>
+      <div class="hero-cta center-cta">
+        <button class="btn btn-white btn-lg os-detect-btn" data-os-btn><svg class="ic"><use href="#i-download"/></svg> <span class="os-detect-label">Download SkyVault</span></button>
+        <button class="btn btn-outline-white btn-lg" data-goto="pricing" data-anchor="calculator">Calculate storage first</button>
+      </div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="#personal" class="brand nav-link" data-page="personal"><span class="brand-mark"><svg class="ic"><use href="#i-cloud"/></svg><span class="brand-lock"><svg class="ic"><use href="#i-lock"/></svg></span></span><span class="brand-name">Sky<em>Vault</em></span></a>
+      <p>Zero-knowledge cloud storage. Your files are encrypted on your device — we couldn&rsquo;t read them if we wanted to.</p>
+      <p class="status"><span class="status-dot"></span> All systems operational</p>
+    </div>
+    <nav><h4>Product</h4><a href="#personal" class="nav-link" data-page="personal">Personal</a><a href="#business" class="nav-link" data-page="business">Business</a><a href="#pricing" class="nav-link" data-page="pricing">Pricing</a><a href="#download" class="nav-link" data-page="download">Download Apps</a></nav>
+    <nav><h4>Technology</h4><a href="#encryption" class="nav-link" data-page="encryption">How encryption works</a><a href="#encryption" class="nav-link" data-page="encryption" data-anchor-link="playground">Encryption demo</a><a href="#encryption" class="nav-link" data-page="encryption">Threat model</a><a href="#download" class="nav-link" data-page="download">Open-source clients</a></nav>
+    <nav><h4>Company</h4><a href="#personal" class="nav-link" data-page="personal">About</a><a href="#business" class="nav-link" data-page="business">For teams</a><a href="#pricing" class="nav-link" data-page="pricing">Guarantees</a><a href="#personal" class="nav-link" data-page="personal">Careers</a></nav>
+    <div class="footer-news">
+      <h4>Privacy, monthly</h4>
+      <p>One short email a month: features, audits, and zero tracking pixels.</p>
+      <form id="newsForm" class="news-form"><input type="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn btn-primary btn-sm" type="submit">Subscribe</button></form>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 SkyVault — a demo experience built to show privacy-first cloud design.</span>
+    <span class="footer-legal"><a href="#personal" class="nav-link" data-page="personal">Privacy</a><a href="#personal" class="nav-link" data-page="personal">Terms</a><a href="#encryption" class="nav-link" data-page="encryption">Security</a></span>
+  </div>
+</footer>
+
+<!-- Download modal -->
+<div class="modal-backdrop" id="downloadModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+    <button class="icon-btn modal-close" id="dlClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <span class="modal-icon"><svg class="ic lg"><use href="#i-download"/></svg></span>
+    <h3 id="dlTitle">Downloading SkyVault</h3>
+    <p class="modal-sub" id="dlDetail">—</p>
+    <div class="progress"><span id="dlBar"></span></div>
+    <p class="modal-status" id="dlStatus">Starting…</p>
+    <p class="modal-fine">Demo build — this preview simulates the download rather than bundling a real installer. The real SkyVault ships signed installers with published checksums.</p>
+    <button class="btn btn-primary btn-block" id="dlDone" hidden>Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
